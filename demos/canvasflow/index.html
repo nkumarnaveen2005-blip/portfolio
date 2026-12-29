@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CanvasFlow — Collaborative Design Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-group">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">CF</span>
+        <div>
+          <strong>CanvasFlow</strong>
+          <span class="room-label" id="room-label">studio-demo</span>
+        </div>
+      </div>
+      <span class="v-sep"></span>
+      <div class="conn-pill" id="conn-pill" title="Real-time sync status">
+        <span class="conn-dot"></span>
+        <span id="conn-text">Connecting...</span>
+      </div>
+    </div>
+
+    <div class="tool-dock" role="toolbar" aria-label="Canvas drawing tools">
+      <button type="button" class="tool-btn is-active" data-tool="select" title="Select (V)" aria-label="Select tool">
+        <svg viewBox="0 0 24 24"><path d="M5 3l14 9-6 1.5L10.5 20z"/></svg>
+      </button>
+      <button type="button" class="tool-btn" data-tool="hand" title="Pan / Hand (H or Space)" aria-label="Hand tool">
+        <svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V5a2 2 0 0 0-4 0v9l-1.5-1.5a2 2 0 0 0-2.8 2.8L7 21h9a4 4 0 0 0 4-4v-6a2 2 0 0 0-2-2z"/></svg>
+      </button>
+      <button type="button" class="tool-btn" data-tool="frame" title="Frame / Artboard (F)" aria-label="Frame tool">
+        <svg viewBox="0 0 24 24"><path d="M7 3v18M17 3v18M3 7h18M3 17h18"/></svg>
+      </button>
+      <button type="button" class="tool-btn" data-tool="rect" title="Rectangle (R)" aria-label="Rectangle tool">
+        <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/></svg>
+      </button>
+      <button type="button" class="tool-btn" data-tool="ellipse" title="Ellipse (O)" aria-label="Ellipse tool">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>
+      </button>
+      <button type="button" class="tool-btn" data-tool="line" title="Line (L)" aria-label="Line tool">
+        <svg viewBox="0 0 24 24"><path d="M5 19L19 5"/></svg>
+      </button>
+      <button type="button" class="tool-btn" data-tool="text" title="Text (T)" aria-label="Text tool">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M12 6v13M9 19h6"/></svg>
+      </button>
+      <button type="button" class="tool-btn" data-tool="sticky" title="Sticky Note (S)" aria-label="Sticky note tool">
+        <svg viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/></svg>
+      </button>
+      <button type="button" class="tool-btn" data-tool="pencil" title="Freehand Pencil (P)" aria-label="Pencil tool">
+        <svg viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 6l3 3"/></svg>
+      </button>
+    </div>
+
+    <div class="topbar-group">
+      <div id="presence-avatars" class="presence-stack" aria-label="Collaborators online"></div>
+      <button type="button" id="btn-undo" class="icon-btn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>&#8630;</button>
+      <button type="button" id="btn-redo" class="icon-btn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled>&#8631;</button>
+      <button type="button" id="btn-theme" class="icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">&#9790;</button>
+      <button type="button" id="btn-share" class="btn btn-ghost btn-sm">Share</button>
+      <button type="button" id="btn-export-svg" class="btn btn-primary btn-sm">Export SVG</button>
+    </div>
+  </header>
+
+  <main class="studio">
+    <!-- Left Layers Panel -->
+    <aside class="panel panel-left" aria-label="Layers">
+      <div class="panel-head">
+        <span>Layers</span>
+        <span id="layer-count" class="badge-muted">0</span>
+      </div>
+      <div id="layers-list" class="layers-list"></div>
+      <div class="panel-footer">
+        <button type="button" id="btn-export-png" class="btn btn-ghost btn-sm btn-block">Export PNG</button>
+        <div class="row-2">
+          <button type="button" id="btn-export-json" class="btn btn-ghost btn-sm">JSON</button>
+          <button type="button" id="btn-import-json" class="btn btn-ghost btn-sm">Import</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Infinite Canvas Stage -->
+    <section class="canvas-stage" id="canvas-stage" aria-label="Design canvas">
+      <svg id="canvas-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="1" fill="var(--grid-dot)"/>
+          </pattern>
+        </defs>
+        <rect id="grid-bg" width="100%" height="100%" fill="url(#dot-grid)"/>
+        <g id="viewport">
+          <g id="elements-layer"></g>
+          <g id="selection-layer"></g>
+          <g id="cursors-layer"></g>
+        </g>
+      </svg>
+
+      <!-- Inline Text Editor Overlay -->
+      <textarea id="inline-text-editor" class="inline-editor" hidden></textarea>
+
+      <!-- Bottom Zoom & Snap Bar -->
+      <div class="zoom-bar">
+        <button type="button" id="btn-snap" class="snap-btn is-active" title="Toggle grid snapping">Snap</button>
+        <span class="v-sep-sm"></span>
+        <button type="button" id="btn-zoom-out" aria-label="Zoom out">&minus;</button>
+        <span id="zoom-readout">100%</span>
+        <button type="button" id="btn-zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="btn-zoom-fit" title="Fit design to view">Fit</button>
+      </div>
+    </section>
+
+    <!-- Right Inspector Panel -->
+    <aside class="panel panel-right" aria-label="Properties inspector">
+      <div class="panel-head">
+        <span>Design</span>
+        <span id="inspector-type" class="badge-muted">Canvas</span>
+      </div>
+      <div id="inspector-body" class="inspector-body"></div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

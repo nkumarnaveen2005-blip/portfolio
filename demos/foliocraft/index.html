@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FolioCraft — UI/UX Portfolio Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#preview-section">Skip to live preview</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <div class="brand" aria-label="FolioCraft">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <div>
+          <strong>FolioCraft</strong>
+          <span class="brand-sub">Portfolio Studio</span>
+        </div>
+      </div>
+      <span class="divider" aria-hidden="true"></span>
+      <span id="save-status" class="save-status" aria-live="polite">Saved locally</span>
+    </div>
+
+    <div class="viewport-switch" role="group" aria-label="Preview viewport size">
+      <button type="button" class="vp-btn is-active" data-viewport="desktop" aria-pressed="true" title="Desktop preview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        <span>Desktop</span>
+      </button>
+      <button type="button" class="vp-btn" data-viewport="tablet" aria-pressed="false" title="Tablet preview (768px)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 17h.01"/></svg>
+        <span>Tablet</span>
+      </button>
+      <button type="button" class="vp-btn" data-viewport="mobile" aria-pressed="false" title="Mobile preview (390px)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        <span>Mobile</span>
+      </button>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="history-group" role="group" aria-label="History">
+        <button type="button" id="btn-undo" class="icon-btn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+        </button>
+        <button type="button" id="btn-redo" class="icon-btn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+        </button>
+      </div>
+      <button type="button" id="btn-import" class="btn btn-ghost" title="Import portfolio JSON">Import</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+      <button type="button" id="btn-export-json" class="btn btn-ghost" title="Download editable JSON">JSON</button>
+      <button type="button" id="btn-fullscreen" class="btn btn-ghost" title="Open full-screen preview">Preview</button>
+      <button type="button" id="btn-export-html" class="btn btn-primary">Export HTML</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="editor-panel" aria-label="Portfolio editor">
+      <nav class="tabs" role="tablist" aria-label="Editor sections">
+        <button type="button" class="tab-btn is-active" role="tab" id="tab-profile" aria-controls="panel-profile" aria-selected="true" data-tab="profile">Profile</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" data-tab="projects" tabindex="-1">Projects</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-resume" aria-controls="panel-resume" aria-selected="false" data-tab="resume" tabindex="-1">Skills &amp; Exp</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-design" aria-controls="panel-design" aria-selected="false" data-tab="design" tabindex="-1">Design</button>
+      </nav>
+
+      <div class="editor-scroll">
+        <!-- Profile Panel -->
+        <section id="panel-profile" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-profile">
+          <div class="panel-header">
+            <h2>Profile &amp; Hero</h2>
+            <p>Introduce yourself, your craft, and how recruiters can reach you.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="profile-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+            <input id="profile-name" type="text" placeholder="e.g. Maya Patel" required autocomplete="name">
+            <span class="field-error" id="err-name" role="alert"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="profile-role">Role / Specialty <span class="req" aria-hidden="true">*</span></label>
+            <input id="profile-role" type="text" placeholder="e.g. Senior Product & UI/UX Designer" required>
+            <span class="field-error" id="err-role" role="alert"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="profile-headline">Hero Headline</label>
+            <input id="profile-headline" type="text" placeholder="Designing calm, high-converting digital products.">
+          </div>
+
+          <div class="field-group">
+            <label for="profile-bio">Short Bio</label>
+            <textarea id="profile-bio" rows="3" placeholder="Share your focus, domain experience, and design philosophy."></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="profile-location">Location</label>
+              <input id="profile-location" type="text" placeholder="Bengaluru, India">
+            </div>
+            <div class="field-group">
+              <label for="profile-email">Contact Email</label>
+              <input id="profile-email" type="email" placeholder="you@domain.com">
+              <span class="field-error" id="err-email" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="profile-initials">Avatar Initials</label>
+              <input id="profile-initials" type="text" maxlength="3" placeholder="MP">
+            </div>
+            <div class="field-group">
+              <label for="profile-avatar-url">Avatar Image URL</label>
+              <input id="profile-avatar-url" type="url" placeholder="https://...">
+              <span class="field-error" id="err-avatar" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="profile-resume-url">Resume / CV URL</label>
+            <input id="profile-resume-url" type="url" placeholder="https://example.com/resume.pdf">
+            <span class="field-error" id="err-resume" role="alert"></span>
+          </div>
+
+          <div class="field-group toggle-row">
+            <label for="toggle-availability">Show availability badge</label>
+            <input id="toggle-availability" type="checkbox" class="switch">
+          </div>
+
+          <div class="field-group">
+            <label for="profile-availability">Availability Text</label>
+            <input id="profile-availability" type="text" placeholder="Open to Product Design roles · Q1 2027">
+          </div>
+
+          <hr class="section-sep">
+
+          <div class="panel-header compact">
+            <h3>Social &amp; Portfolio Links</h3>
+            <p>Leave any field blank to hide it from the footer and hero.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="social-linkedin">LinkedIn URL</label>
+            <input id="social-linkedin" type="url" placeholder="https://linkedin.com/in/username">
+            <span class="field-error" id="err-linkedin" role="alert"></span>
+          </div>
+          <div class="field-group">
+            <label for="social-dribbble">Dribbble URL</label>
+            <input id="social-dribbble" type="url" placeholder="https://dribbble.com/username">
+            <span class="field-error" id="err-dribbble" role="alert"></span>
+          </div>
+          <div class="field-group">
+            <label for="social-behance">Behance URL</label>
+            <input id="social-behance" type="url" placeholder="https://behance.net/username">
+            <span class="field-error" id="err-behance" role="alert"></span>
+          </div>
+          <div class="field-group">
+            <label for="social-github">GitHub URL</label>
+            <input id="social-github" type="url" placeholder="https://github.com/username">
+            <span class="field-error" id="err-github" role="alert"></span>
+          </div>
+        </section>
+
+        <!-- Projects Panel -->
+        <section id="panel-projects" class="tab-panel" role="tabpanel" aria-labelledby="tab-projects" hidden>
+          <div class="panel-header panel-header-flex">
+            <div>
+              <h2>Case Studies</h2>
+              <p>Reorder, edit, or add UI/UX case studies with measurable impact.</p>
+            </div>
+            <button type="button" id="btn-add-project" class="btn btn-primary btn-sm">+ Add</button>
+          </div>
+
+          <div id="projects-list" class="card-list" aria-live="polite"></div>
+        </section>
+
+        <!-- Skills & Experience Panel -->
+        <section id="panel-resume" class="tab-panel" role="tabpanel" aria-labelledby="tab-resume" hidden>
+          <div class="panel-header">
+            <h2>Skills &amp; Tools</h2>
+            <p>Press Enter or click Add to create a skill chip.</p>
+          </div>
+
+          <form id="skill-form" class="inline-add">
+            <label class="sr-only" for="skill-input">Add a skill</label>
+            <input id="skill-input" type="text" placeholder="e.g. Design Systems, Figma, Prototyping">
+            <button type="submit" class="btn btn-secondary btn-sm">Add</button>
+          </form>
+          <div id="skills-chips" class="chip-editor"></div>
+
+          <hr class="section-sep">
+
+          <div class="panel-header panel-header-flex">
+            <div>
+              <h2>Experience</h2>
+              <p>Highlight your roles and key outcomes.</p>
+            </div>
+            <button type="button" id="btn-add-exp" class="btn btn-primary btn-sm">+ Add</button>
+          </div>
+          <div id="experience-list" class="card-list"></div>
+        </section>
+
+        <!-- Design Panel -->
+        <section id="panel-design" class="tab-panel" role="tabpanel" aria-labelledby="tab-design" hidden>
+          <div class="panel-header">
+            <h2>Theme &amp; Design Tokens</h2>
+            <p>Customize palette, typography, corner radius, and section visibility.</p>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Theme Preset</span>
+            <div id="theme-grid" class="theme-grid" role="radiogroup" aria-label="Theme presets"></div>
+          </div>
+
+          <div class="field-group">
+            <label for="design-accent">Accent Color</label>
+            <div class="color-row">
+              <input id="design-accent" type="color" value="#4f46e5">
+              <div id="accent-swatches" class="swatch-row"></div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="design-font">Typography Pairing</label>
+            <select id="design-font">
+              <option value="editorial">Editorial — Instrument Serif + Inter</option>
+              <option value="grotesk">Modern Studio — Space Grotesk + DM Sans</option>
+              <option value="clean">Swiss Clean — Inter + Inter</option>
+              <option value="mono">Craft &amp; Code — DM Sans + JetBrains Mono</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="design-radius">Corner Radius <span id="radius-value" class="mono-val">16px</span></label>
+            <input id="design-radius" type="range" min="0" max="28" step="2" value="16">
+          </div>
+
+          <div class="field-group">
+            <label for="design-density">Section Spacing</label>
+            <select id="design-density">
+              <option value="airy">Airy (Editorial)</option>
+              <option value="balanced">Balanced (Default)</option>
+              <option value="compact">Compact (Portfolio Grid)</option>
+            </select>
+          </div>
+
+          <hr class="section-sep">
+
+          <div class="panel-header compact">
+            <h3>Visible Sections</h3>
+          </div>
+          <div class="field-group toggle-row">
+            <label for="show-metrics">Show impact metrics strip</label>
+            <input id="show-metrics" type="checkbox" class="switch">
+          </div>
+          <div class="field-group toggle-row">
+            <label for="show-skills">Show skills &amp; tools</label>
+            <input id="show-skills" type="checkbox" class="switch">
+          </div>
+          <div class="field-group toggle-row">
+            <label for="show-experience">Show experience timeline</label>
+            <input id="show-experience" type="checkbox" class="switch">
+          </div>
+          <div class="field-group toggle-row">
+            <label for="show-contact">Show contact CTA block</label>
+            <input id="show-contact" type="checkbox" class="switch">
+          </div>
+
+          <hr class="section-sep">
+
+          <button type="button" id="btn-reset" class="btn btn-danger-ghost btn-block">Reset to sample UI/UX portfolio</button>
+        </section>
+      </div>
+    </aside>
+
+    <section id="preview-section" class="preview-stage" aria-label="Live portfolio preview">
+      <div class="preview-chrome" id="preview-chrome" data-viewport="desktop">
+        <div class="chrome-bar" aria-hidden="true">
+          <div class="chrome-dots"><span></span><span></span><span></span></div>
+          <div class="chrome-url" id="chrome-url">foliocraft.preview/maya-patel</div>
+          <div class="chrome-meta" id="chrome-meta">100%</div>
+        </div>
+        <iframe id="preview-frame" title="Live Portfolio Preview" sandbox="allow-same-origin"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Modal -->
+  <div id="project-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+      <div class="modal-head">
+        <h2 id="project-modal-title">Add Case Study</h2>
+        <button type="button" class="icon-btn" data-close-modal="project-modal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="project-form" class="modal-body">
+        <input type="hidden" id="proj-id">
+        <div class="field-group">
+          <label for="proj-title">Case Study Title <span class="req">*</span></label>
+          <input id="proj-title" type="text" required placeholder="e.g. Redesigning Checkout for FreshCart">
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="proj-role">Your Role</label>
+            <input id="proj-role" type="text" placeholder="Lead Product Designer">
+          </div>
+          <div class="field-group">
+            <label for="proj-year">Year</label>
+            <input id="proj-year" type="text" placeholder="2026">
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="proj-summary">Summary <span class="req">*</span></label>
+          <textarea id="proj-summary" rows="3" required placeholder="Problem, process, and outcome in 1-2 crisp sentences."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="proj-impact">Impact Metric</label>
+            <input id="proj-impact" type="text" placeholder="+34% conversion">
+          </div>
+          <div class="field-group">
+            <label for="proj-tags">Tags (comma separated)</label>
+            <input id="proj-tags" type="text" placeholder="UX Research, Mobile, Design System">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="proj-url">Case Study / Live URL</label>
+            <input id="proj-url" type="url" placeholder="https://...">
+          </div>
+          <div class="field-group">
+            <label for="proj-cover">Cover Style</label>
+            <select id="proj-cover">
+              <option value="aurora">Aurora Indigo</option>
+              <option value="sunset">Warm Sunset</option>
+              <option value="emerald">Studio Emerald</option>
+              <option value="graphite">Editorial Graphite</option>
+              <option value="ocean">Deep Ocean</option>
+              <option value="rose">Soft Coral</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="proj-image">Optional Cover Image URL</label>
+          <input id="proj-image" type="url" placeholder="https://... (overrides gradient cover)">
+        </div>
+        <span class="field-error" id="err-project-form" role="alert"></span>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-close-modal="project-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Case Study</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Experience Modal -->
+  <div id="exp-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exp-modal-title">
+      <div class="modal-head">
+        <h2 id="exp-modal-title">Add Experience</h2>
+        <button type="button" class="icon-btn" data-close-modal="exp-modal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="exp-form" class="modal-body">
+        <input type="hidden" id="exp-id">
+        <div class="field-group">
+          <label for="exp-role">Role <span class="req">*</span></label>
+          <input id="exp-role" type="text" required placeholder="Product Designer">
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="exp-company">Company <span class="req">*</span></label>
+            <input id="exp-company" type="text" required placeholder="Nimbus Labs">
+          </div>
+          <div class="field-group">
+            <label for="exp-period">Period</label>
+            <input id="exp-period" type="text" placeholder="2024 — Present">
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="exp-highlight">Key Outcome / Highlight</label>
+          <textarea id="exp-highlight" rows="3" placeholder="Shipped a multi-platform design system adopted by 14 product squads."></textarea>
+        </div>
+        <span class="field-error" id="err-exp-form" role="alert"></span>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-close-modal="exp-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Experience</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full-screen preview overlay -->
+  <div id="fullscreen-overlay" class="fullscreen-overlay" hidden role="dialog" aria-modal="true" aria-label="Full-screen portfolio preview">
+    <div class="fullscreen-bar">
+      <span>Full-Screen Portfolio Preview</span>
+      <div class="topbar-actions">
+        <button type="button" id="btn-fs-export" class="btn btn-primary btn-sm">Export HTML</button>
+        <button type="button" id="btn-fs-close" class="btn btn-ghost btn-sm">Close (Esc)</button>
+      </div>
+    </div>
+    <iframe id="fullscreen-frame" title="Full-screen portfolio preview" sandbox="allow-same-origin"></iframe>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

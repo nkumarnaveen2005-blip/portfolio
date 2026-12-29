@@ -76,6 +76,7 @@ const PROJECTS = [
       "Delivered an interactive JavaScript results interface for quick academic insight.",
     ],
     tags: ["JavaScript", "Analytics", "UI"],
+    live: "https://nkumarnaveen2005-blip.github.io/boot-camp-cgpa/",
     repo: "https://github.com/nkumarnaveen2005-blip/boot-camp-cgpa",
   },
   {
@@ -92,7 +93,8 @@ const PROJECTS = [
       "Includes dark/light studio theme toggle and multi-tab BroadcastChannel fallback.",
     ],
     tags: ["WebSockets", "SVG Canvas", "FastAPI", "UI/UX"],
-    repo: "https://github.com/Akash-C17/projecthub/tree/main/projects/92-design-collaboration-tool-figma-clone",
+    live: "https://nkumarnaveen2005-blip.github.io/portfolio/demos/canvasflow/",
+    repo: "https://github.com/Akash-C17/projecthub/pull/25",
   },
   {
     id: "cinecraft",
@@ -107,7 +109,7 @@ const PROJECTS = [
       "Atomic double-booking conflict protection (409 Conflict) and cancellation seat release verified by pytest.",
     ],
     tags: ["FastAPI", "SQLite", "Seat Map UX", "QR Pass"],
-    repo: "https://github.com/Akash-C17/projecthub/tree/main/projects/38-movie-ticket-booking",
+    repo: "https://github.com/Akash-C17/projecthub/pull/24",
   },
   {
     id: "foliocraft",
@@ -122,7 +124,8 @@ const PROJECTS = [
       "Full keyboard accessibility, inline validation, undo/redo history, and empty states.",
     ],
     tags: ["Design Tokens", "HTML/CSS/JS", "A11y"],
-    repo: "https://github.com/Akash-C17/projecthub/tree/main/projects/04-portfolio-builder",
+    live: "https://nkumarnaveen2005-blip.github.io/portfolio/demos/foliocraft/",
+    repo: "https://github.com/Akash-C17/projecthub/pull/23",
   },
   {
     id: "patient-readmission",
@@ -221,7 +224,10 @@ function renderProjects() {
         <div class="tag-row">${p.tags.map((t) => `<span class="tech-tag">${esc(t)}</span>`).join("")}</div>
         <div class="project-foot">
           <button type="button" class="link-btn" data-open-project="${p.id}">View Details &rarr;</button>
-          <a class="link-btn" href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer">Repo &#8599;</a>
+          <div style="display:flex; gap:12px; align-items:center">
+            ${p.live ? `<a class="link-btn" href="${esc(p.live)}" target="_blank" rel="noopener noreferrer">Live &#8599;</a>` : ""}
+            <a class="link-btn" href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer">Repo &#8599;</a>
+          </div>
         </div>
       </div>
     </article>
@@ -241,6 +247,7 @@ function openProjectModal(id) {
     <div class="tag-row" style="margin-bottom:20px">${p.tags.map((t) => `<span class="tech-tag">${esc(t)}</span>`).join("")}</div>
     <div style="display:flex; gap:10px; justify-content:flex-end">
       <button type="button" class="btn btn-outline btn-sm" id="modal-cancel">Close</button>
+      ${p.live ? `<a class="btn btn-outline btn-sm" href="${esc(p.live)}" target="_blank" rel="noopener noreferrer">Live Demo &#8599;</a>` : ""}
       <a class="btn btn-primary btn-sm" href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer">Open Repository &#8599;</a>
     </div>
   `;
