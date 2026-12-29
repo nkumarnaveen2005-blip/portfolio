@@ -394,7 +394,53 @@ function initBackground() {
   requestAnimationFrame(frame);
 }
 
+document.querySelectorAll(".topic-pill").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const subject = encodeURIComponent(`${btn.dataset.topic} — Naveen Kumar`);
+    const body = encodeURIComponent("Hi Naveen,\n\nI came across your portfolio and would like to connect regarding ");
+    window.location.href = `mailto:nkumarnaveen2005@gmail.com?subject=${subject}&body=${body}`;
+  });
+});
+
+async function syncGitHubStats() {
+  try {
+    const res = await fetch("https://api.github.com/users/nkumarnaveen2005-blip");
+    if (!res.ok) return;
+    const data = await res.json();
+    if (typeof data.public_repos === "number") {
+      document.getElementById("gh-repo-count").textContent = String(data.public_repos);
+    }
+    if (typeof data.followers === "number") {
+      document.getElementById("gh-followers-count").textContent = String(data.followers);
+    }
+  } catch {
+    // Keep static fallback counts when offline/rate-limited
+  }
+}
+
+function initScrollReveal() {
+  const targets = document.querySelectorAll(".section, .project-card, .skill-card, .strength-card");
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+  targets.forEach((el) => {
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+}
+
 renderStrengths();
 renderSkills();
 renderProjects();
 initBackground();
+initScrollReveal();
+syncGitHubStats();
