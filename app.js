@@ -1,0 +1,348 @@
+const STRENGTHS = [
+  { title: "Problem Solving", desc: "Logical thinking, algorithmic problem-solving, and structured debugging." },
+  { title: "Analytical Thinking", desc: "Data analysis, critical evaluation, and evidence-backed technical decisions." },
+  { title: "AI / ML Development", desc: "Deep learning architectures, model pipelines, evaluation, and XAI." },
+  { title: "Software Development", desc: "Python engineering, FastAPI REST services, and clean frontend UX." },
+  { title: "Database Management", desc: "Relational modeling, SQL queries, MySQL, and SQLite persistence." },
+  { title: "Team Collaboration", desc: "Adaptable communicator shaped by rapid 24-hour hackathon builds." },
+];
+
+const SKILLS = [
+  { group: "Programming Languages", items: ["Python", "C", "C++", "SQL"] },
+  { group: "Core Computer Science", items: ["DSA", "OOP", "Problem Solving"] },
+  { group: "AI & Machine Learning", items: ["Machine Learning", "Deep Learning", "NLP", "Transformers", "Explainable AI", "CNN"] },
+  { group: "Deep Learning Architectures", items: ["U-Net", "U-Net++", "ResNet-18", "PyTorch"] },
+  { group: "Backend & APIs", items: ["FastAPI", "REST APIs", "WebSockets", "HTTP", "JSON"] },
+  { group: "Databases & Tooling", items: ["MySQL", "SQLite", "Git", "GitHub", "VS Code", "Postman", "Streamlit"] },
+];
+
+const PROJECTS = [
+  {
+    id: "echo-lv-xai",
+    title: "ECHO-LV-XAI — Cardiac Segmentation & XAI",
+    category: "ai-ml",
+    categoryLabel: "AI / ML Research",
+    cover: "linear-gradient(135deg, #1e1b4b 0%, #4338ca 52%, #06b6d4 100%)",
+    badge: "Flagship",
+    summary: "Explainable echocardiography analysis pipeline combining U-Net / U-Net++ Left Ventricular segmentation with ResNet-18 classification.",
+    highlights: [
+      "Implemented U-Net and U-Net++ architectures for Left Ventricular (LV) segmentation on echocardiography images.",
+      "Built a ResNet-18 classification pipeline comparing full-image, cropped ROI, and masked-image inputs.",
+      "Integrated Explainable AI (XAI) techniques to interpret predictions and improve clinical transparency.",
+    ],
+    tags: ["PyTorch", "U-Net++", "ResNet-18", "XAI", "Streamlit"],
+    repo: "https://github.com/nkumarnaveen2005-blip",
+  },
+  {
+    id: "drishtix-ax",
+    title: "Drishtix AX (drishtix_AI)",
+    category: "ai-ml",
+    categoryLabel: "AI / ML",
+    cover: "linear-gradient(135deg, #0c4a6e 0%, #0284c7 55%, #34d399 100%)",
+    badge: "GitHub",
+    summary: "AI-based application focused on solving real-world problems through intelligent data processing and modern ML workflows.",
+    highlights: [
+      "Applied Python, data processing, and AI/ML modeling concepts to build practical application features.",
+      "Published source repository on GitHub under nkumarnaveen2005-blip/drishtix_AI.",
+    ],
+    tags: ["Python", "AI / ML", "Data Processing"],
+    repo: "https://github.com/nkumarnaveen2005-blip/drishtix_AI",
+  },
+  {
+    id: "ai-study-assistant",
+    title: "AI Study Assistant",
+    category: "full-stack",
+    categoryLabel: "Full-Stack",
+    cover: "linear-gradient(135deg, #312e81 0%, #7c3aed 55%, #ec4899 100%)",
+    badge: "FastAPI",
+    summary: "Intelligent study companion with Summarizer, Quiz Generator, Study Planner, and Progress Tracker backed by FastAPI and SQLite.",
+    highlights: [
+      "Designed modular REST APIs with FastAPI for study summaries, quiz generation, and progress tracking.",
+      "Persisted structured learning data using SQLite for reliable session continuity.",
+    ],
+    tags: ["FastAPI", "REST API", "SQLite", "AI"],
+    repo: "https://github.com/nkumarnaveen2005-blip",
+  },
+  {
+    id: "gradeflow-pro",
+    title: "GradeFlow Pro — CGPA Analytics",
+    category: "full-stack",
+    categoryLabel: "Full-Stack",
+    cover: "linear-gradient(135deg, #064e3b 0%, #059669 55%, #a3e635 100%)",
+    badge: "Bootcamp",
+    summary: "GPA/CGPA calculator and semester-wise academic performance analytics built during the Takshashila University & Xebia AIML Bootcamp.",
+    highlights: [
+      "Implemented accurate grade processing and semester-wise cumulative GPA calculations.",
+      "Delivered an interactive JavaScript results interface for quick academic insight.",
+    ],
+    tags: ["JavaScript", "Analytics", "UI"],
+    repo: "https://github.com/nkumarnaveen2005-blip/boot-camp-cgpa",
+  },
+  {
+    id: "canvasflow",
+    title: "CanvasFlow — Collaborative Design Tool",
+    category: "ui-ux",
+    categoryLabel: "UI / UX · Advanced",
+    cover: "linear-gradient(135deg, #1e293b 0%, #6366f1 55%, #ec4899 100%)",
+    badge: "ProjectHub #92",
+    summary: "Figma-inspired infinite canvas with real-time WebSocket multiplayer cursors, layers panel, properties inspector, and SVG/PNG export.",
+    highlights: [
+      "Built 9 interactive tools (Frame, Rect, Ellipse, Line, Text, Sticky, Pencil, Select, Hand) with grid snapping.",
+      "Added FastAPI WebSocket room sync with throttled cursors (~22fps), room isolation, and pytest verification.",
+      "Includes dark/light studio theme toggle and multi-tab BroadcastChannel fallback.",
+    ],
+    tags: ["WebSockets", "SVG Canvas", "FastAPI", "UI/UX"],
+    repo: "https://github.com/Akash-C17/projecthub/tree/main/projects/92-design-collaboration-tool-figma-clone",
+  },
+  {
+    id: "cinecraft",
+    title: "CineCraft — Movie Ticket Booking",
+    category: "ui-ux",
+    categoryLabel: "UI / UX · Intermediate",
+    cover: "linear-gradient(135deg, #451a03 0%, #d97706 55%, #fb7185 100%)",
+    badge: "ProjectHub #38",
+    summary: "Cinema booking UX featuring multi-facet filtering, curved-screen interactive seat map, promo codes, QR e-tickets, and SQLite persistence.",
+    highlights: [
+      "Interactive VIP/Prime/Standard seat map with accessible seating indicators and live pricing breakdown.",
+      "Atomic double-booking conflict protection (409 Conflict) and cancellation seat release verified by pytest.",
+    ],
+    tags: ["FastAPI", "SQLite", "Seat Map UX", "QR Pass"],
+    repo: "https://github.com/Akash-C17/projecthub/tree/main/projects/38-movie-ticket-booking",
+  },
+  {
+    id: "foliocraft",
+    title: "FolioCraft — UI/UX Portfolio Builder",
+    category: "ui-ux",
+    categoryLabel: "UI / UX · Beginner",
+    cover: "linear-gradient(135deg, #0f172a 0%, #4f46e5 55%, #a855f7 100%)",
+    badge: "ProjectHub #04",
+    summary: "Split-pane live portfolio studio with 4 theme presets, font pairings, Desktop/Tablet/Mobile preview, and standalone HTML export.",
+    highlights: [
+      "Isolated live iframe preview synchronized with one-click standalone HTML/JSON export.",
+      "Full keyboard accessibility, inline validation, undo/redo history, and empty states.",
+    ],
+    tags: ["Design Tokens", "HTML/CSS/JS", "A11y"],
+    repo: "https://github.com/Akash-C17/projecthub/tree/main/projects/04-portfolio-builder",
+  },
+  {
+    id: "patient-readmission",
+    title: "Patient Readmission Prediction",
+    category: "ai-ml",
+    categoryLabel: "AI / ML",
+    cover: "linear-gradient(135deg, #164e63 0%, #0891b2 55%, #818cf8 100%)",
+    badge: "GitHub",
+    summary: "Healthcare ML pipeline predicting patient readmission risk from clinical records using Python.",
+    highlights: [
+      "Structured data preprocessing, modeling, and evaluation workflow for clinical risk prediction.",
+      "Open-source repository available on GitHub.",
+    ],
+    tags: ["Python", "ML", "Healthcare"],
+    repo: "https://github.com/nkumarnaveen2005-blip/patient-readmissionprediction",
+  },
+  {
+    id: "fake-news-detection",
+    title: "Fake News Detection & Price Bot",
+    category: "ai-ml",
+    categoryLabel: "NLP",
+    cover: "linear-gradient(135deg, #3b0764 0%, #9333ea 55%, #f43f5e 100%)",
+    badge: "GitHub",
+    summary: "NLP classification project detecting misinformation alongside a product price comparison query chatbot.",
+    highlights: [
+      "Implemented text preprocessing and NLP query handling pipelines in Python.",
+      "Demonstrates practical text understanding for both classification and conversational search.",
+    ],
+    tags: ["Python", "NLP", "Chatbot"],
+    repo: "https://github.com/nkumarnaveen2005-blip/fake-news-detection",
+  },
+];
+
+let activeFilter = "all";
+let toastTimer = null;
+
+function esc(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 2400);
+}
+
+function renderStrengths() {
+  document.getElementById("strengths-grid").innerHTML = STRENGTHS.map(
+    (s) => `<article class="strength-card"><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></article>`
+  ).join("");
+}
+
+function renderSkills() {
+  document.getElementById("skills-grid").innerHTML = SKILLS.map(
+    (g) => `
+    <article class="skill-card">
+      <h3>${esc(g.group)}</h3>
+      <div class="pill-wrap">${g.items.map((i) => `<span class="skill-pill">${esc(i)}</span>`).join("")}</div>
+    </article>
+  `
+  ).join("");
+}
+
+function renderProjects() {
+  const list = activeFilter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === activeFilter);
+  document.getElementById("projects-grid").innerHTML = list
+    .map(
+      (p) => `
+    <article class="project-card">
+      <div class="project-cover" style="background:${p.cover}">
+        <span class="cat-tag">${esc(p.categoryLabel)}</span>
+        <span class="cat-tag">${esc(p.badge)}</span>
+      </div>
+      <div class="project-body">
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.summary)}</p>
+        <div class="tag-row">${p.tags.map((t) => `<span class="tech-tag">${esc(t)}</span>`).join("")}</div>
+        <div class="project-foot">
+          <button type="button" class="link-btn" data-open-project="${p.id}">View Details &rarr;</button>
+          <a class="link-btn" href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer">Repo &#8599;</a>
+        </div>
+      </div>
+    </article>
+  `
+    )
+    .join("");
+}
+
+function openProjectModal(id) {
+  const p = PROJECTS.find((x) => x.id === id);
+  if (!p) return;
+  document.getElementById("modal-category").textContent = `${p.categoryLabel} · ${p.badge}`;
+  document.getElementById("modal-title").textContent = p.title;
+  document.getElementById("modal-body").innerHTML = `
+    <p>${esc(p.summary)}</p>
+    <ul>${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+    <div class="tag-row" style="margin-bottom:20px">${p.tags.map((t) => `<span class="tech-tag">${esc(t)}</span>`).join("")}</div>
+    <div style="display:flex; gap:10px; justify-content:flex-end">
+      <button type="button" class="btn btn-outline btn-sm" id="modal-cancel">Close</button>
+      <a class="btn btn-primary btn-sm" href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer">Open Repository &#8599;</a>
+    </div>
+  `;
+  document.getElementById("project-modal").hidden = false;
+  document.getElementById("modal-cancel").addEventListener("click", closeModal);
+}
+
+function closeModal() {
+  document.getElementById("project-modal").hidden = true;
+}
+
+/* Events */
+document.querySelector(".filter-bar").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-filter]");
+  if (!btn) return;
+  activeFilter = btn.dataset.filter;
+  document.querySelectorAll(".filter-pill").forEach((b) => {
+    const active = b === btn;
+    b.classList.toggle("is-active", active);
+    b.setAttribute("aria-selected", String(active));
+  });
+  renderProjects();
+});
+
+document.getElementById("projects-grid").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-open-project]");
+  if (btn) openProjectModal(btn.dataset.openProject);
+});
+
+document.getElementById("modal-close").addEventListener("click", closeModal);
+document.getElementById("project-modal").addEventListener("click", (e) => {
+  if (e.target.id === "project-modal") closeModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeModal();
+});
+
+document.getElementById("theme-toggle").addEventListener("click", (e) => {
+  const root = document.documentElement;
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  e.currentTarget.innerHTML = next === "dark" ? "&#9728;" : "&#9790;";
+});
+
+document.getElementById("btn-copy-email").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText("nkumarnaveen2005@gmail.com");
+    showToast("Email copied to clipboard");
+  } catch {
+    showToast("nkumarnaveen2005@gmail.com");
+  }
+});
+
+document.getElementById("btn-print-cv").addEventListener("click", () => window.print());
+document.getElementById("year").textContent = String(new Date().getFullYear());
+
+/* Subtle Interactive Particle Mesh Background */
+function initBackground() {
+  const canvas = document.getElementById("bg-canvas");
+  const ctx = canvas.getContext("2d");
+  if (!ctx || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let w = 0, h = 0;
+  const nodes = Array.from({ length: 34 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    vx: (Math.random() - 0.5) * 0.00028,
+    vy: (Math.random() - 0.5) * 0.00028,
+  }));
+
+  const resize = () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  };
+  window.addEventListener("resize", resize);
+  resize();
+
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+    const isDark = document.documentElement.dataset.theme === "dark";
+    const dotColor = isDark ? "rgba(129, 140, 248, 0.55)" : "rgba(79, 70, 229, 0.35)";
+    const lineColor = isDark ? "rgba(129, 140, 248, 0.14)" : "rgba(79, 70, 229, 0.09)";
+
+    for (let i = 0; i < nodes.length; i += 1) {
+      const a = nodes[i];
+      a.x += a.vx;
+      a.y += a.vy;
+      if (a.x < 0 || a.x > 1) a.vx *= -1;
+      if (a.y < 0 || a.y > 1) a.vy *= -1;
+
+      const ax = a.x * w, ay = a.y * h;
+      ctx.beginPath();
+      ctx.arc(ax, ay, 1.8, 0, Math.PI * 2);
+      ctx.fillStyle = dotColor;
+      ctx.fill();
+
+      for (let j = i + 1; j < nodes.length; j += 1) {
+        const b = nodes[j];
+        const bx = b.x * w, by = b.y * h;
+        const dist = Math.hypot(ax - bx, ay - by);
+        if (dist < 160) {
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(bx, by);
+          ctx.strokeStyle = lineColor;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+renderStrengths();
+renderSkills();
+renderProjects();
+initBackground();
