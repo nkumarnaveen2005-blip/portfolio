@@ -29,6 +29,7 @@
       </nav>
       <div class="nav-actions">
         <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle light or dark theme" title="Toggle theme">&#9728;</button>
+        <button type="button" id="btn-open-resume" class="btn btn-outline btn-sm">Resume</button>
         <a class="btn btn-primary btn-sm" href="#contact">Hire / Connect</a>
       </div>
     </div>
@@ -48,6 +49,7 @@
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#projects">Explore Projects <span aria-hidden="true">&rarr;</span></a>
+          <button type="button" id="btn-hero-resume" class="btn btn-outline">View Resume</button>
           <a class="btn btn-outline" href="https://github.com/nkumarnaveen2005-blip" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
           <button type="button" id="btn-copy-email" class="btn btn-ghost">Copy Email</button>
         </div>
@@ -124,11 +126,14 @@
           <span class="eyebrow">Selected Work</span>
           <h2>Projects &amp; Case Studies</h2>
         </div>
-        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
-          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button type="button" class="filter-pill" data-filter="ai-ml" role="tab" aria-selected="false">AI / ML</button>
-          <button type="button" class="filter-pill" data-filter="ui-ux" role="tab" aria-selected="false">UI / UX</button>
-          <button type="button" class="filter-pill" data-filter="full-stack" role="tab" aria-selected="false">Full-Stack</button>
+        <div class="project-controls">
+          <input id="project-search" type="search" class="search-input" placeholder="Search Python, FastAPI, XAI..." aria-label="Search projects">
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-pill" data-filter="ai-ml" role="tab" aria-selected="false">AI / ML</button>
+            <button type="button" class="filter-pill" data-filter="ui-ux" role="tab" aria-selected="false">UI / UX</button>
+            <button type="button" class="filter-pill" data-filter="full-stack" role="tab" aria-selected="false">Full-Stack</button>
+          </div>
         </div>
       </div>
       <div class="projects-grid" id="projects-grid"></div>
@@ -232,6 +237,62 @@
       <div id="modal-body" class="modal-body"></div>
     </div>
   </div>
+
+  <!-- Resume Modal -->
+  <div id="resume-modal" class="modal-backdrop" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Curriculum Vitae</span>
+          <h2 id="resume-modal-title">Naveen Kumar — Resume</h2>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center">
+          <button type="button" id="btn-modal-print" class="btn btn-primary btn-sm">Print / Save PDF</button>
+          <button type="button" id="resume-close" class="icon-btn" aria-label="Close resume">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body resume-sheet">
+        <div class="resume-header">
+          <div>
+            <h3>Naveen Kumar</h3>
+            <p class="muted">Chennai, Tamil Nadu · +91 63695 61784 · nkumarnaveen2005@gmail.com</p>
+          </div>
+          <div class="resume-links">
+            <a href="https://github.com/nkumarnaveen2005-blip" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/naveen-kumar-n-413449296" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <div class="resume-block">
+          <h4>Education</h4>
+          <p><strong>Takshashila University</strong>, Tindivanam, Tamil Nadu (2023 – 2027) — B.Tech Artificial Intelligence &amp; Data Science · <strong>CGPA: 7.17</strong></p>
+        </div>
+        <div class="resume-block">
+          <h4>Technical Skills</h4>
+          <p><strong>Languages:</strong> Python, C, C++, SQL · <strong>AI/ML:</strong> Machine Learning, Deep Learning, NLP, Transformers, Explainable AI, CNN, U-Net, U-Net++, ResNet-18 · <strong>Backend &amp; UI:</strong> FastAPI, REST APIs, MySQL, SQLite, Streamlit, Git, GitHub, Postman</p>
+        </div>
+        <div class="resume-block">
+          <h4>Key Projects</h4>
+          <ul>
+            <li><strong>ECHO-LV-XAI:</strong> Left Ventricular segmentation (U-Net / U-Net++) &amp; ResNet-18 classification with Explainable AI.</li>
+            <li><strong>Drishtix AX:</strong> AI-powered problem-solving application using Python and ML pipelines.</li>
+            <li><strong>AI Study Assistant:</strong> Summarizer, Quiz Generator, Study Planner &amp; Progress Tracker with FastAPI + SQLite.</li>
+            <li><strong>GradeFlow Pro:</strong> CGPA calculator and semester-wise academic performance analytics (Xebia AIML Bootcamp).</li>
+            <li><strong>CanvasFlow / CineCraft / FolioCraft:</strong> UI/UX design collaboration, movie booking, and portfolio builder apps.</li>
+          </ul>
+        </div>
+        <div class="resume-block">
+          <h4>Hackathons &amp; Experience</h4>
+          <ul>
+            <li><strong>SMVEC 24-Hour Hackathon:</strong> Top 3 Shortlist position for rapid prototyping and problem solving.</li>
+            <li><strong>AIML Tech Bootcamp (Takshashila University &amp; Xebia):</strong> Intensive AI/ML training &amp; GradeFlow Pro build.</li>
+            <li><strong>SRM Machine Learning Hackathon:</strong> Applied ML modeling and data analysis participant.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="back-to-top" class="back-top" aria-label="Back to top" hidden>&uarr;</button>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 

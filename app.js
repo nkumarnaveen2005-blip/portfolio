@@ -157,6 +157,7 @@ const PROJECTS = [
 ];
 
 let activeFilter = "all";
+let searchQuery = "";
 let toastTimer = null;
 
 function esc(str) {
@@ -193,8 +194,20 @@ function renderSkills() {
 }
 
 function renderProjects() {
-  const list = activeFilter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === activeFilter);
-  document.getElementById("projects-grid").innerHTML = list
+  const q = searchQuery.trim().toLowerCase();
+  const list = PROJECTS.filter((p) => {
+    const matchesCat = activeFilter === "all" || p.category === activeFilter;
+    if (!matchesCat) return false;
+    if (!q) return true;
+    const hay = `${p.title} ${p.summary} ${p.categoryLabel} ${p.tags.join(" ")}`.toLowerCase();
+    return hay.includes(q);
+  });
+  const grid = document.getElementById("projects-grid");
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-projects">No projects match "<strong>${esc(searchQuery)}</strong>". Try clearing the search or switching filters.</div>`;
+    return;
+  }
+  grid.innerHTML = list
     .map(
       (p) => `
     <article class="project-card">
@@ -239,6 +252,14 @@ function closeModal() {
   document.getElementById("project-modal").hidden = true;
 }
 
+function openResumeModal() {
+  document.getElementById("resume-modal").hidden = false;
+}
+
+function closeResumeModal() {
+  document.getElementById("resume-modal").hidden = true;
+}
+
 /* Events */
 document.querySelector(".filter-bar").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-filter]");
@@ -257,13 +278,44 @@ document.getElementById("projects-grid").addEventListener("click", (e) => {
   if (btn) openProjectModal(btn.dataset.openProject);
 });
 
+document.getElementById("project-search").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  renderProjects();
+});
+
+document.getElementById("btn-open-resume").addEventListener("click", openResumeModal);
+document.getElementById("btn-hero-resume").addEventListener("click", openResumeModal);
+document.getElementById("resume-close").addEventListener("click", closeResumeModal);
+document.getElementById("btn-modal-print").addEventListener("click", () => window.print());
+document.getElementById("resume-modal").addEventListener("click", (e) => {
+  if (e.target.id === "resume-modal") closeResumeModal();
+});
+
 document.getElementById("modal-close").addEventListener("click", closeModal);
 document.getElementById("project-modal").addEventListener("click", (e) => {
   if (e.target.id === "project-modal") closeModal();
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeModal();
+  if (e.key === "Escape") {
+    closeModal();
+    closeResumeModal();
+  }
 });
+
+const backTopBtn = document.getElementById("back-to-top");
+backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+window.addEventListener("scroll", () => {
+  backTopBtn.hidden = window.scrollY < 420;
+  const sections = ["about", "skills", "projects", "experience", "contact"];
+  let current = "";
+  for (const id of sections) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 140) current = id;
+  }
+  document.querySelectorAll(".nav-links a").forEach((a) => {
+    a.classList.toggle("is-active", a.getAttribute("href") === `#${current}`);
+  });
+}, { passive: true });
 
 document.getElementById("theme-toggle").addEventListener("click", (e) => {
   const root = document.documentElement;
