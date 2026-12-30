@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineCraft — Movie Ticket Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <button type="button" id="brand-home" class="brand">
+        <span class="brand-icon" aria-hidden="true">C</span>
+        <span>
+          <strong>CineCraft</strong>
+          <small>Cinema Experience</small>
+        </span>
+      </button>
+
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search movies, genres, or cast..." aria-label="Search movies">
+      </div>
+
+      <button type="button" id="btn-my-bookings" class="btn btn-outline">
+        My Bookings
+        <span id="booking-count-badge" class="pill-badge" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Spotlight -->
+    <section id="hero-spotlight" class="hero" aria-label="Featured film"></section>
+
+    <!-- Filter Controls -->
+    <section class="filters" aria-label="Filter showtimes">
+      <div class="filter-row">
+        <div id="date-strip" class="pill-group" role="group" aria-label="Show dates"></div>
+        <div class="select-group">
+          <select id="filter-genre" aria-label="Filter by genre"><option value="all">All Genres</option></select>
+          <select id="filter-format" aria-label="Filter by format"><option value="all">All Formats</option></select>
+          <select id="filter-language" aria-label="Filter by language"><option value="all">All Languages</option></select>
+          <button type="button" id="btn-clear-filters" class="btn btn-ghost btn-sm">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Error / Status banner -->
+    <div id="error-banner" class="error-banner" role="alert" hidden>
+      <span id="error-message">Something went wrong.</span>
+      <button type="button" id="btn-retry" class="btn btn-sm btn-outline">Retry</button>
+    </div>
+
+    <!-- Catalog Grid -->
+    <section class="catalog-section" aria-label="Now showing">
+      <div class="section-head">
+        <h2>Now Showing</h2>
+        <span id="results-count" class="muted"></span>
+      </div>
+      <div id="movies-grid" class="movies-grid"></div>
+    </section>
+  </main>
+
+  <!-- Showtime Picker & Interactive Seat Map Modal -->
+  <div id="booking-modal" class="modal-backdrop" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+      <div class="modal-head">
+        <div>
+          <span id="modal-step-eyebrow" class="eyebrow">Step 1 of 3</span>
+          <h2 id="booking-modal-title">Select Showtime</h2>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-booking" aria-label="Close booking dialog">&times;</button>
+      </div>
+      <div id="booking-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- My Bookings Drawer -->
+  <div id="bookings-drawer" class="modal-backdrop drawer-backdrop" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Reservations</span>
+          <h2 id="drawer-title">My Bookings</h2>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-drawer" aria-label="Close bookings drawer">&times;</button>
+      </div>
+      <div class="drawer-body">
+        <form id="lookup-form" class="lookup-form">
+          <input id="lookup-email" type="email" placeholder="Filter by email (optional)" aria-label="Filter bookings by email">
+          <button type="submit" class="btn btn-secondary btn-sm">Filter</button>
+        </form>
+        <div id="bookings-list" class="bookings-list"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

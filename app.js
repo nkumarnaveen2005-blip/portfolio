@@ -107,8 +107,10 @@ const PROJECTS = [
     highlights: [
       "Interactive VIP/Prime/Standard seat map with accessible seating indicators and live pricing breakdown.",
       "Atomic double-booking conflict protection (409 Conflict) and cancellation seat release verified by pytest.",
+      "Live browser demo runs full booking, promo codes (FIRST10 / CINE20), QR pass, and cancellation via localStorage.",
     ],
     tags: ["FastAPI", "SQLite", "Seat Map UX", "QR Pass"],
+    live: "https://nkumarnaveen2005-blip.github.io/portfolio/demos/cinecraft/",
     repo: "https://github.com/Akash-C17/projecthub/pull/24",
   },
   {
