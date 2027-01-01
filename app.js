@@ -444,8 +444,119 @@ async function syncGitHubStats() {
   }
 }
 
+const WEBSITE_BUILDERS = [
+  {
+    name: "Wix",
+    badge: "Best for Beginners",
+    badgeClass: "",
+    url: "https://www.wix.com",
+    desc: "All-in-one hosted drag-and-drop website builder with AI site setup and 900+ templates.",
+    price: "$17 / month",
+    billing: "Light Plan · Billed annually (Free subdomain tier)",
+    features: ["Visual drag-and-drop editor", "Built-in hosting & SSL", "App Market integrations"],
+    pros: ["Fastest learning curve", "No coding required"],
+    cons: ["Rigid template switching", "Less clean code export"],
+    useCase: "Small businesses & beginners launching fast",
+    logo: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l3 10 3-7 3 7 3-10"/><path d="M19 7v10"/></svg>`
+  },
+  {
+    name: "WordPress",
+    badge: "Content & Plugins",
+    badgeClass: "",
+    url: "https://wordpress.com",
+    desc: "World's most widely used CMS ecosystem, available as managed hosting (.com) or open-source (.org).",
+    price: "$4 / month",
+    billing: "Personal Plan · Billed annually ($9/mo monthly)",
+    features: ["60,000+ plugins & themes", "Full blogging & SEO tools", "Open-source extensibility"],
+    pros: ["Massive ecosystem & ownership", "Strong SEO & content publishing"],
+    cons: ["Plugin updates & maintenance", "Security needs hardening"],
+    useCase: "Blogs, content portals & customizable business sites",
+    logo: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 9l3.5 9M16 9l-3.5 9M5.5 9h13"/></svg>`
+  },
+  {
+    name: "Webflow",
+    badge: "Best for Pro Developers",
+    badgeClass: "dev",
+    url: "https://webflow.com",
+    desc: "Visual web development platform giving full CSS Grid, Flexbox, CMS, and production HTML control.",
+    price: "$15 / month",
+    billing: "Basic Plan · Billed annually ($25/mo monthly)",
+    features: ["True CSS Grid & Flexbox UI", "Custom interactions & CMS", "Clean semantic code output"],
+    pros: ["Pixel-level responsive control", "Zero plugin bloat"],
+    cons: ["Steeper CSS learning curve", "Higher CMS/tier pricing"],
+    useCase: "Agencies, UI/UX designers & custom marketing sites",
+    logo: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l3.5 10L11 9l3 8 6-10"/></svg>`
+  },
+  {
+    name: "Framer",
+    badge: "Modern Motion UI",
+    badgeClass: "dev",
+    url: "https://www.framer.com",
+    desc: "Design-first site builder inspired by Figma with native spring animations and instant publishing.",
+    price: "$10 / month",
+    billing: "Basic Site · Billed annually ($15/mo monthly)",
+    features: ["Figma-to-Framer copy/paste", "Built-in spring animations", "Fast global edge CDN"],
+    pros: ["Effortless interactive motion", "Familiar to Figma designers"],
+    cons: ["Limited e-commerce features", "Smaller plugin ecosystem"],
+    useCase: "Startup landing pages, SaaS & interactive portfolios",
+    logo: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v6H12L5 4Zm0 6h7l7 6H5v-6Zm0 6h7v4l-7-4Z"/></svg>`
+  },
+  {
+    name: "Shopify",
+    badge: "Best for E-Commerce",
+    badgeClass: "ecom",
+    url: "https://www.shopify.com",
+    desc: "Dedicated commerce platform engineered for online stores, inventory, payments, and global shipping.",
+    price: "$29 / month",
+    billing: "Basic Plan · Billed annually ($39/mo monthly)",
+    features: ["Unified POS & online checkout", "Inventory, tax & shipping tools", "8,000+ commerce apps"],
+    pros: ["Highest-converting checkout", "Scales from 1 to 100K+ SKUs"],
+    cons: ["Transaction fees on 3rd-party gateways", "Less flexible outside retail"],
+    useCase: "D2C brands, retail stores & scalable e-commerce",
+    logo: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>`
+  }
+];
+
+function renderWebsiteBuilders() {
+  const grid = document.getElementById("builders-grid");
+  if (!grid) return;
+  grid.innerHTML = WEBSITE_BUILDERS.map((b) => `
+    <article class="builder-card ${b.badgeClass ? "is-featured" : ""}">
+      <div class="builder-head">
+        <div class="builder-logo" aria-hidden="true">${b.logo}</div>
+        <div>
+          <h3>${esc(b.name)}</h3>
+          <span class="builder-badge ${b.badgeClass}">${esc(b.badge)}</span>
+        </div>
+      </div>
+      <p class="builder-desc">${esc(b.desc)}</p>
+      <div class="builder-price">
+        <strong>${esc(b.price)}</strong>
+        <span>${esc(b.billing)}</span>
+      </div>
+      <div class="builder-block">
+        <h4>Key Features</h4>
+        <ul class="builder-list">${b.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+      </div>
+      <div class="builder-block">
+        <h4>Advantages</h4>
+        <ul class="builder-list">${b.pros.map((p) => `<li>+ ${esc(p)}</li>`).join("")}</ul>
+      </div>
+      <div class="builder-block">
+        <h4>Disadvantages</h4>
+        <ul class="builder-list">${b.cons.map((c) => `<li>− ${esc(c)}</li>`).join("")}</ul>
+      </div>
+      <div class="builder-usecase">
+        <span>Best Use Case</span>
+        <strong>${esc(b.useCase)}</strong>
+      </div>
+      <a class="btn btn-outline btn-sm" style="width:100%;justify-content:center;" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">Visit ${esc(b.name)} ↗</a>
+    </article>
+  `).join("");
+}
+
 function initScrollReveal() {
-  const targets = document.querySelectorAll(".section, .project-card, .skill-card, .strength-card");
+  const targets = document.querySelectorAll(".section, .project-card, .skill-card, .strength-card, .builder-card");
   if (!("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver(
     (entries) => {
@@ -467,6 +578,7 @@ function initScrollReveal() {
 renderStrengths();
 renderSkills();
 renderProjects();
+renderWebsiteBuilders();
 initBackground();
 initScrollReveal();
 syncGitHubStats();
