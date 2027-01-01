@@ -18,6 +18,23 @@ const SKILLS = [
 
 const PROJECTS = [
   {
+    id: "smilix-dental",
+    title: "Smilix Dental — Multispeciality Hospital Website",
+    category: "ui-ux",
+    categoryLabel: "UI / UX · Healthcare",
+    cover: "linear-gradient(135deg, #0B1F33 0%, #087F8C 60%, #C9A96E 100%)",
+    badge: "Live + Figma",
+    summary: "Responsive Desktop & Mobile website, interactive Figma prototype, Admin Dashboard, and RLS-secured Supabase booking system for Smilix Dental, Navalur, Chennai.",
+    highlights: [
+      "Designed complete Desktop (1440px) & Mobile (390px) UI/UX in Figma with Royal Navy (#0B1F33), Champagne Gold (#C9A96E), Ivory (#FAF9F6), and Teal (#087F8C) tokens.",
+      "Integrated Supabase PostgreSQL with Row Level Security (RLS), Staff Admin Dashboard, WhatsApp (+91 75503 26555), and Call Now.",
+      "Includes 8 dental treatments, Dr. Nivedha's Clinical Director profile, real clinic photography, and interactive prototype flow.",
+    ],
+    tags: ["Figma", "HTML/CSS/JS", "Supabase RLS", "UI/UX", "Responsive"],
+    live: "https://nkumarnaveen2005-blip.github.io/smilix-dental-hospital/",
+    repo: "https://github.com/nkumarnaveen2005-blip/smilix-dental-hospital",
+  },
+  {
     id: "echo-lv-xai",
     title: "ECHO-LV-XAI — Cardiac Segmentation & XAI",
     category: "ai-ml",
